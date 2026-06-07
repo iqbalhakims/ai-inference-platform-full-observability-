@@ -1,0 +1,57 @@
+mode: daemonset
+
+image:
+  repository: otel/opentelemetry-collector-k8s
+
+nameOverride: "otel-collector"
+
+presets:
+  logsCollection:
+    enabled: true
+  hostMetrics:
+    enabled: true
+  kubernetesAttributes:
+    enabled: true
+  kubeletMetrics:
+    enabled: true
+
+config:
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: 0.0.0.0:4317
+        http:
+          endpoint: 0.0.0.0:4318
+
+  exporters:
+    debug:
+      verbosity: detailed
+    # Replace with your backend, e.g. otlphttp, prometheus, etc.
+    otlp:
+      endpoint: "http://your-backend:4317"
+      tls:
+        insecure: true
+
+  service:
+    pipelines:
+      traces:
+        receivers: [otlp]
+        exporters: [debug, otlp]
+      metrics:
+        receivers: [otlp]
+        exporters: [debug, otlp]
+      logs:
+        receivers: [otlp]
+        exporters: [debug, otlp]
+
+resources:
+  limits:
+    cpu: 256m
+    memory: 512Mi
+  requests:
+    cpu: 64m
+    memory: 128Mi
+
+service:
+  type: ClusterIP

@@ -1,0 +1,22 @@
+pilot:
+  resources:
+    limits:
+      cpu: 500m
+      memory: 2Gi
+    requests:
+      cpu: 200m
+      memory: 512Mi
+  autoscaleEnabled: true
+  autoscaleMin: 1
+  autoscaleMax: 3
+
+meshConfig:
+  accessLogFile: /dev/stdout
+  enableTracing: true
+  defaultConfig:
+    tracing:
+      zipkin:
+        address: otel-collector.monitoring.svc.cluster.local:9411
+
+telemetry:
+  enabled: true

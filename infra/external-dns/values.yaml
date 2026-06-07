@@ -1,0 +1,30 @@
+provider:
+  name: cloudflare
+
+env:
+  - name: CF_API_TOKEN
+    valueFrom:
+      secretKeyRef:
+        name: cloudflare-api-token
+        key: api-token
+
+extraArgs:
+  - --cloudflare-proxied=false
+
+sources:
+  - service
+  - ingress
+
+policy: sync
+
+txtOwnerId: "my-cluster"
+
+domainFilters: []  # e.g. ["example.com"]
+
+resources:
+  limits:
+    cpu: 100m
+    memory: 128Mi
+  requests:
+    cpu: 50m
+    memory: 64Mi

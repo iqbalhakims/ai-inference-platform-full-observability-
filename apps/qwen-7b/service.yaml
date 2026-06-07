@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: qwen-7b
+  namespace: llm
+  labels:
+    app: qwen-7b
+spec:
+  type: ClusterIP
+  selector:
+    app: qwen-7b
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+      protocol: TCP
